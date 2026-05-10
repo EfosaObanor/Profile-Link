@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>E-Contact Profile Submission — AI Class Directory</title>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#EAF4FB;min-height:100vh;padding:24px 12px 48px}
+.wrap{max-width:680px;margin:0 auto}
+
+.fheader{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 16px rgba(26,115,232,.10);border:1px solid #d2e3fc}
+.fband{height:14px;background:linear-gradient(90deg,#1a73e8,#0d47a1)}
+.fbody{padding:28px 30px 22px}
+.form-logo{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.form-logo-icon{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#1a73e8,#0d47a1);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.form-logo-text h1{font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.2}
+.form-logo-text p{font-size:13px;color:#1a73e8;font-weight:600;margin-top:3px}
+.form-desc{font-size:14px;color:#444;line-height:1.8;border-left:4px solid #1a73e8;padding:12px 16px;background:#f0f6ff;border-radius:0 8px 8px 0;margin-bottom:16px}
+.prog{height:5px;background:#d2e3fc;border-radius:3px;overflow:hidden}
+.progf{height:100%;background:linear-gradient(90deg,#1a73e8,#0d47a1);border-radius:3px;transition:width .35s;width:0%}
+.pct-row{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#888}
+
+.fsec{background:#fff;border-radius:16px;border:1px solid #d2e3fc;padding:24px 28px;margin-bottom:14px;box-shadow:0 2px 10px rgba(26,115,232,.06)}
+.sec-title{font-size:11.5px;font-weight:700;color:#1a73e8;text-transform:uppercase;letter-spacing:.09em;margin-bottom:20px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1.5px solid #e8f0fe}
+.fnum{width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.fg{margin-bottom:20px}.fg:last-child{margin-bottom:0}
+.fl{display:block;font-size:14px;color:#202124;margin-bottom:7px;font-weight:600}
+.hint{display:block;font-size:12px;color:#888;font-weight:400;margin-top:2px;margin-bottom:6px}
+.req{color:#d93025;margin-left:2px}
+.opt{background:#e8f0fe;color:#1a73e8;font-size:11px;border-radius:10px;padding:2px 8px;font-weight:700;margin-left:6px;vertical-align:middle}
+.fi{width:100%;border:none;border-bottom:2px solid #dadce0;background:transparent;padding:9px 0;font-size:15px;color:#202124;outline:none;font-family:inherit;transition:border-color .2s}
+.fi:focus{border-bottom:2px solid #1a73e8}
+.fi::placeholder{color:#bbb}
+.fta{width:100%;border:none;border-bottom:2px solid #dadce0;background:transparent;padding:9px 0;font-size:15px;color:#202124;outline:none;font-family:inherit;resize:none;min-height:100px;transition:border-color .2s}
+.fta:focus{border-bottom:2px solid #1a73e8}
+.fta::placeholder{color:#bbb}
+.err{font-size:12px;color:#d93025;margin-top:5px;display:none}
+.err.show{display:block}
+.wc{font-size:12px;text-align:right;margin-top:5px;color:#888;font-weight:500}
+.wc.over{color:#d93025}
+.wc.good{color:#1e8e3e}
+
+.upload-zone{border:2.5px dashed #aecbfa;border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#f8fbff;position:relative;margin-top:4px}
+.upload-zone:hover,.upload-zone.drag{border-color:#1a73e8;background:#e8f0fe}
+.upload-zone input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.uicon{font-size:44px;margin-bottom:10px;display:block}
+.utitle{font-size:15px;color:#1a73e8;font-weight:700;margin-bottom:5px}
+.usub{font-size:12.5px;color:#888;line-height:1.7}
+.photo-preview{display:none;margin-top:20px;text-align:center}
+.photo-preview img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #1a73e8;box-shadow:0 4px 16px rgba(26,115,232,.2)}
+.pname{font-size:12.5px;color:#1a73e8;margin-top:8px;font-weight:600}
+.psize{font-size:11px;color:#888;margin-top:2px}
+.removebtn{margin:10px auto 0;display:block;background:transparent;border:1.5px solid #d93025;color:#d93025;border-radius:20px;padding:6px 18px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:all .18s;font-weight:600}
+.removebtn:hover{background:#d93025;color:#fff}
+
+.actions{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.sub-btn{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;border:none;border-radius:26px;padding:14px 38px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 18px rgba(26,115,232,.36);display:flex;align-items:center;gap:9px}
+.sub-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,115,232,.46)}
+.sub-btn:active{transform:translateY(0)}
+.sub-btn:disabled{background:#ccc;box-shadow:none;cursor:not-allowed;transform:none}
+.clr-btn{background:transparent;border:2px solid #1a73e8;color:#1a73e8;border-radius:26px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.clr-btn:hover{background:#e8f0fe}
+.print-btn{background:transparent;border:2px solid #999;color:#666;border-radius:26px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.print-btn:hover{background:#f5f5f5}
+.fnote{font-size:12px;color:#999;margin-top:12px;line-height:1.65}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(26,115,232,.12);backdrop-filter:blur(5px);z-index:999;align-items:center;justify-content:center}
+.overlay.show{display:flex}
+.ov-card{background:#fff;border-radius:20px;padding:42px 48px;text-align:center;box-shadow:0 8px 48px rgba(26,115,232,.2);border:1px solid #d2e3fc}
+.spinner{width:54px;height:54px;border:4px solid #d2e3fc;border-top:4px solid #1a73e8;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ov-card h3{font-size:17px;color:#1a1a2e;margin-bottom:6px;font-weight:700}
+.ov-card p{font-size:13.5px;color:#666}
+
+.success-screen{display:none;background:#fff;border-radius:16px;border:1px solid #d2e3fc;padding:44px 28px;text-align:center;box-shadow:0 2px 16px rgba(26,115,232,.10)}
+.stk{width:76px;height:76px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:40px}
+.spic{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #1a73e8;display:none;margin:14px auto 0;box-shadow:0 4px 16px rgba(26,115,232,.15)}
+.epill{display:inline-flex;align-items:center;gap:7px;background:#e8f0fe;color:#1a73e8;border-radius:20px;padding:7px 18px;font-size:13.5px;font-weight:700;margin:10px 0 20px}
+.sum{background:#f8fbff;border-radius:12px;border:1px solid #d2e3fc;padding:18px 22px;text-align:left;margin:0 0 24px}
+.srow{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid #e8f0fe;align-items:flex-start}
+.srow:last-child{border-bottom:none}
+.slbl{font-size:12px;color:#888;min-width:130px;flex-shrink:0;padding-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sval{font-size:13.5px;color:#202124;font-weight:500;word-break:break-word;line-height:1.6}
+.again-btn{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;border:none;border-radius:26px;padding:13px 30px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,115,232,.3);transition:all .2s}
+.again-btn:hover{transform:translateY(-2px)}
+
+@media(max-width:520px){
+  .fsec,.fbody{padding:18px 16px}
+  .form-logo-text h1{font-size:18px}
+  .actions{flex-direction:column;align-items:stretch}
+  .sub-btn,.clr-btn,.print-btn{justify-content:center;text-align:center;width:100%}
+}
+@media print{
+  .actions,.overlay{display:none!important}
+  .fsec,.fheader{box-shadow:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="ov-card">
+    <div class="spinner"></div>
+    <h3>Submitting your profile…</h3>
+    <p>Sending to efosaobanor@gmail.com</p>
+  </div>
+</div>
+
+<div class="wrap">
+<div id="mainForm">
+
+  <div class="fheader">
+    <div class="fband"></div>
+    <div class="fbody">
+      <div class="form-logo">
+        <div class="form-logo-icon">🎓</div>
+        <div class="form-logo-text">
+          <h1>E-Contact Profile Submission</h1>
+          <p>AI Class — Professional Directory</p>
+        </div>
+      </div>
+      <div class="form-desc">
+        As our AI class gradually comes to a close, we are creating an <strong>E-Contact / Profile Directory</strong> to help participants connect, network, collaborate, and maintain professional relationships beyond the programme.<br><br>
+        Please ensure that all information submitted is <strong>accurate and properly written</strong>, as it will be published on the platform for professional networking purposes.
+      </div>
+      <div class="prog"><div class="progf" id="pf"></div></div>
+      <div class="pct-row">
+        <span id="pct">0% complete</span>
+        <span id="fdone">0 of 9 required fields</span>
+      </div>
+      <p style="font-size:12.5px;color:#666;margin-top:8px"><span style="color:#d93025">*</span> Indicates required field</p>
+    </div>
+  </div>
+
+  <!-- 1. Full Name -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">1</span> Full Name</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Full Name <span class="req">*</span></label>
+      <span class="hint">Enter your complete name as it should appear on the directory</span>
+      <input class="fi" id="full_name" placeholder="e.g. Dr. Jane Adeyemi" oninput="upd()"/>
+      <div class="err" id="e-name">Full name is required.</div>
+    </div>
+  </div>
+
+  <!-- 2. Professional Title -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">2</span> Professional Title / Occupation</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Professional Title / Occupation <span class="req">*</span></label>
+      <span class="hint">Your current role or profession</span>
+      <input class="fi" id="title" placeholder="e.g. Data Scientist, Medical Doctor, Lecturer, Software Engineer" oninput="upd()"/>
+      <div class="err" id="e-title">Professional title is required.</div>
+    </div>
+  </div>
+
+  <!-- 3. Organization -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">3</span> Organization / Business Name</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Organization / Business Name <span class="req">*</span></label>
+      <span class="hint">Current employer, institution, or business</span>
+      <input class="fi" id="organization" placeholder="e.g. University of Lagos, MTN Nigeria, Self-employed" oninput="upd()"/>
+      <div class="err" id="e-org">Organization name is required.</div>
+    </div>
+  </div>
+
+  <!-- 4. Specialization -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">4</span> Area of Specialization / What You Do</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Area of Specialization or What You Do <span class="req">*</span></label>
+      <span class="hint">Describe your core expertise or field of work</span>
+      <input class="fi" id="specialization" placeholder="e.g. Machine Learning, Public Health, Financial Analysis" oninput="upd()"/>
+      <div class="err" id="e-spec">Area of specialization is required.</div>
+    </div>
+  </div>
+
+  <!-- 5. Phone -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">5</span> Phone Number</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Phone Number <span class="req">*</span></label>
+      <span class="hint">Include country code for international visibility</span>
+      <input class="fi" type="tel" id="phone" placeholder="e.g. +234 803 000 0000" oninput="upd()"/>
+      <div class="err" id="e-phone">Phone number is required.</div>
+    </div>
+  </div>
+
+  <!-- 6. Email -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">6</span> Email Address</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Email Address <span class="req">*</span></label>
+      <span class="hint">This will be visible on your directory profile</span>
+      <input class="fi" type="email" id="resp_email" placeholder="e.g. jane@example.com" oninput="upd()"/>
+      <div class="err" id="e-email">Please enter a valid email address.</div>
+    </div>
+  </div>
+
+  <!-- 7. LinkedIn -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">7</span> LinkedIn / Social Media Handle</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">LinkedIn / Social Media Handle <span class="opt">Optional</span></label>
+      <span class="hint">LinkedIn URL, Twitter/X, Instagram or any professional social handle</span>
+      <input class="fi" id="linkedin" placeholder="e.g. linkedin.com/in/janeadeyemi  or  @janeadeyemi" oninput="upd()"/>
+    </div>
+  </div>
+
+  <!-- 8. Location -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">8</span> Location</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Location (City / State / Country) <span class="req">*</span></label>
+      <span class="hint">Where you are currently based</span>
+      <input class="fi" id="location" placeholder="e.g. Lagos, Nigeria  |  Abuja, Nigeria  |  London, UK" oninput="upd()"/>
+      <div class="err" id="e-loc">Location is required.</div>
+    </div>
+  </div>
+
+  <!-- 9. Bio -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">9</span> Brief Professional Bio / Profile</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Brief Professional Bio / Profile <span class="req">*</span></label>
+      <span class="hint">Maximum 50–100 words. Write in third person (e.g. "Jane is a…"). This will be published exactly as written on the directory.</span>
+      <textarea class="fta" id="bio" maxlength="800" placeholder="e.g. Dr. Jane Adeyemi is a Data Scientist with over 8 years of experience in machine learning and AI applications in healthcare. She holds a PhD from the University of Lagos and currently leads the AI research team at MTN Nigeria. She is passionate about using technology to drive social impact across Africa." oninput="countWords()"></textarea>
+      <div class="wc" id="wc">0 words &nbsp;·&nbsp; Target: 50–100 words</div>
+      <div class="err" id="e-bio">Professional bio is required.</div>
+    </div>
+  </div>
+
+  <!-- 10. Photo -->
+  <div class="fsec">
+    <div class="sec-title"><span class="fnum">10</span> Passport Photograph</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="fl">Passport Photograph <span class="req">*</span></label>
+      <span class="hint">Clear and professional passport-style photo. Plain background preferred. JPG or PNG, max 5 MB.</span>
+      <div class="upload-zone" id="dropZone" ondragover="dragOn(event)" ondragleave="dragOff()" ondrop="dropped(event)">
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/jpg" onchange="photoChosen(event)"/>
+        <span class="uicon">📷</span>
+        <div class="utitle">Click to upload your passport photo</div>
+        <div class="usub">or drag and drop here<br>Passport-style &nbsp;·&nbsp; Clear face &nbsp;·&nbsp; Professional appearance<br>JPG / PNG &nbsp;·&nbsp; Max 5 MB</div>
+      </div>
+      <div class="photo-preview" id="photoPreview">
+        <img id="photoImg" src="" alt="Your passport photo"/>
+        <div class="pname" id="pname"></div>
+        <div class="psize" id="psize"></div>
+        <button class="removebtn" type="button" onclick="removePhoto()">✕ &nbsp;Remove &amp; re-upload</button>
+      </div>
+      <div class="err" id="e-photo">Please upload your passport photograph.</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="sub-btn" id="submitBtn" onclick="submitForm()">📧 &nbsp;Submit Profile</button>
+    <button class="clr-btn" onclick="clearForm()">↺ &nbsp;Clear Form</button>
+    <button class="print-btn" onclick="window.print()">🖨 &nbsp;Print</button>
+  </div>
+  <p class="fnote">
+    By submitting, you confirm that all information provided is accurate and consent to its publication on the AI Class E-Contact Professional Directory.<br>
+    Your response will be forwarded directly to <strong>efosaobanor@gmail.com</strong>.
+  </p>
+
+</div><!-- /mainForm -->
+
+<!-- Success Screen -->
+<div class="success-screen" id="successScreen">
+  <div class="stk">✅</div>
+  <h2 style="font-size:24px;font-weight:700;color:#1a1a2e;margin-bottom:8px">Profile Submitted Successfully!</h2>
+  <p style="font-size:14.5px;color:#555;margin-bottom:4px">Your E-Contact profile has been received and forwarded to:</p>
+  <div class="epill">📧 &nbsp;efosaobanor@gmail.com</div>
+  <p style="font-size:13.5px;color:#777;margin-bottom:20px">You will be included in the <strong>AI Class Professional Directory</strong>.<br>Thank you for your cooperation and participation.</p>
+  <img id="successPhoto" class="spic" src="" alt="Profile photo"/>
+  <div class="sum" id="summaryBox"></div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <button class="again-btn" onclick="resetForm()">Submit Another Response</button>
+    <button class="print-btn" onclick="window.print()">🖨 &nbsp;Print</button>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+emailjs.init('tqGczykIJIOU-X8Zb');
+
+var EJS_SERVICE  = 'service_stcgjqp';
+var EJS_TEMPLATE = 'template_kwnkvtg';
+
+var photoDataURL='', photoFileName='', photoFileSize='';
+
+function photoChosen(e){ var f=e.target.files[0]; if(f) processPhoto(f); }
+function dragOn(e){ e.preventDefault(); document.getElementById('dropZone').classList.add('drag'); }
+function dragOff(){ document.getElementById('dropZone').classList.remove('drag'); }
+function dropped(e){
+  e.preventDefault(); dragOff();
+  var f=e.dataTransfer.files[0];
+  if(f&&(f.type==='image/jpeg'||f.type==='image/png'||f.type==='image/jpg')) processPhoto(f);
+  else if(f) alert('Please upload a JPG or PNG image only.');
+}
+function processPhoto(file){
+  if(file.size>5*1024*1024){ alert('Photo too large. Please upload an image under 5 MB.'); return; }
+  var r=new FileReader();
+  r.onload=function(ev){
+    photoDataURL=ev.target.result;
+    photoFileName=file.name;
+    photoFileSize=(file.size/1024).toFixed(0)+' KB';
+    document.getElementById('photoImg').src=photoDataURL;
+    document.getElementById('pname').textContent=file.name;
+    document.getElementById('psize').textContent=photoFileSize;
+    document.getElementById('photoPreview').style.display='block';
+    hide('e-photo'); upd();
+  };
+  r.readAsDataURL(file);
+}
+function removePhoto(){
+  photoDataURL=''; photoFileName=''; photoFileSize='';
+  document.getElementById('photoInput').value='';
+  document.getElementById('photoPreview').style.display='none';
+  document.getElementById('photoImg').src='';
+  upd();
+}
+
+function countWords(){
+  var txt=document.getElementById('bio').value.trim();
+  var words=txt===''?0:txt.split(/\s+/).filter(function(w){return w.length>0;}).length;
+  var el=document.getElementById('wc');
+  el.textContent=words+' word'+(words!==1?'s':'')+' · Target: 50–100 words';
+  el.className='wc'+(words>=50&&words<=100?' good':words>100?' over':'');
+  upd();
+}
+
+function v(id){ return document.getElementById(id).value.trim(); }
+function show(id){ document.getElementById(id).classList.add('show'); }
+function hide(id){ document.getElementById(id).classList.remove('show'); }
+
+var checks=[
+  function(){return !!v('full_name');},
+  function(){return !!v('title');},
+  function(){return !!v('organization');},
+  function(){return !!v('specialization');},
+  function(){return !!v('phone');},
+  function(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('resp_email'));},
+  function(){return !!v('location');},
+  function(){return !!v('bio');},
+  function(){return !!photoDataURL;}
+];
+
+function upd(){
+  var done=checks.filter(function(f){return f();}).length;
+  var pct=Math.round(done/checks.length*100);
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'% complete';
+  document.getElementById('fdone').textContent=done+' of '+checks.length+' required fields';
+}
+
+function validate(){
+  var ok=true;
+  function fv(pass,eid){if(!pass){show(eid);ok=false;}else{hide(eid);}}
+  fv(!!v('full_name'),                                            'e-name');
+  fv(!!v('title'),                                                'e-title');
+  fv(!!v('organization'),                                         'e-org');
+  fv(!!v('specialization'),                                       'e-spec');
+  fv(!!v('phone'),                                                'e-phone');
+  fv(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('resp_email')),         'e-email');
+  fv(!!v('location'),                                             'e-loc');
+  fv(!!v('bio'),                                                  'e-bio');
+  fv(!!photoDataURL,                                              'e-photo');
+  return ok;
+}
+
+function submitForm(){
+  if(!validate()){
+    var first=document.querySelector('.err.show');
+    if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  var params={
+    full_name:        v('full_name'),
+    title:            v('title'),
+    organization:     v('organization'),
+    specialization:   v('specialization'),
+    phone:            v('phone'),
+    respondent_email: v('resp_email'),
+    linkedin:         v('linkedin')||'Not provided',
+    location:         v('location'),
+    bio:              v('bio'),
+    photo_uploaded:   photoFileName ? photoFileName+' · '+photoFileSize : 'Not uploaded',
+    submitted_at:     new Date().toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short'})
+  };
+
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('submitBtn').disabled=true;
+
+  emailjs.send(EJS_SERVICE, EJS_TEMPLATE, params)
+    .then(function(){
+      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('submitBtn').disabled=false;
+      showSuccess(params);
+    })
+    .catch(function(err){
+      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('submitBtn').disabled=false;
+      alert('❌ Submission failed. Please check your internet connection and try again.\n\nError: '+JSON.stringify(err));
+      console.error('EmailJS error:',err);
+    });
+}
+
+function showSuccess(p){
+  var rows=[
+    ['Full Name',          p.full_name],
+    ['Professional Title', p.title],
+    ['Organization',       p.organization],
+    ['Specialization',     p.specialization],
+    ['Phone',              p.phone],
+    ['Email',              p.respondent_email],
+    ['LinkedIn / Social',  p.linkedin],
+    ['Location',           p.location],
+    ['Bio',                p.bio],
+    ['Photo Uploaded',     p.photo_uploaded],
+    ['Submitted At',       p.submitted_at]
+  ];
+  document.getElementById('summaryBox').innerHTML=rows.map(function(r){
+    return '<div class="srow"><span class="slbl">'+r[0]+'</span><span class="sval">'+r[1]+'</span></div>';
+  }).join('');
+  if(photoDataURL){
+    var img=document.getElementById('successPhoto');
+    img.src=photoDataURL; img.style.display='block';
+  } else {
+    document.getElementById('successPhoto').style.display='none';
+  }
+  document.getElementById('mainForm').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function clearForm(){
+  if(!confirm('Clear all fields and start over?')) return;
+  ['full_name','title','organization','specialization','phone','resp_email','linkedin','location','bio'].forEach(function(id){
+    document.getElementById(id).value='';
+  });
+  document.querySelectorAll('.err').forEach(function(e){e.classList.remove('show');});
+  removePhoto();
+  document.getElementById('wc').textContent='0 words · Target: 50–100 words';
+  document.getElementById('wc').className='wc';
+  upd();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetForm(){
+  clearForm();
+  document.getElementById('mainForm').style.display='block';
+  document.getElementById('successScreen').style.display='none';
+}
+
+upd();
+</script>
+</body>
+</html>
